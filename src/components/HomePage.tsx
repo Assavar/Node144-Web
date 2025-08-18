@@ -128,9 +128,9 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
     setHoveredButton(null);
   };
 
-  const handleTaxOracleClick = (): void => {
-    window.open('#', '_blank');
-  };
+  //const handleTaxOracleClick = (): void => {
+    //window.open('#', '_blank');
+  //};
 
   return (
     <div 
@@ -310,23 +310,13 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                     disabled
                     className={`px-8 py-4 bg-gradient-to-r ${current.accent} text-white rounded-xl font-semibold shadow-xl opacity-60 cursor-not-allowed transition-all duration-300 flex items-center space-x-3`}
                   >
-                    <span>Ver Proyecto</span>
+                    <span>View Project</span>
                     <ArrowRight size={18} />
                   </motion.button>
                 </Tooltip>
                 
-                {/* Conditional Second Button */}
-                {current.name === 'Tax Oracle' ? (
-                  <motion.button
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={handleTaxOracleClick}
-                    className={`px-8 py-4 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl font-semibold hover:bg-white/30 transition-all duration-300 ${current.textColor} shadow-lg`}
-                  >
-                    {current.buttonText}
-                  </motion.button>
-                ) : (
-                  <Tooltip 
+                {/* Second Button */}
+                <Tooltip 
                     content="Coming Soon" 
                     show={hoveredButton === 'preview'}
                     delay={0.5}
@@ -342,7 +332,6 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                       {current.buttonText}
                     </motion.button>
                   </Tooltip>
-                )}
               </motion.div>
             </div>
 
