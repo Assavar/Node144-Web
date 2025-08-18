@@ -137,7 +137,8 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
       className={`bg-gradient-to-br ${current.gradient} transition-all duration-1000 ease-in-out relative overflow-hidden`}
       style={{ 
         height: '100vh',
-        paddingTop: '80px' // Compensación exacta del header
+        paddingTop: 'clamp(80px, 12vh, 120px)', // Adaptativo según altura
+        paddingBottom: '20px'
       }}
     >
       {/* Enhanced Background Elements - CONTENIDAS */}
@@ -180,16 +181,19 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
       {/* Main Content - AHORA usa calc() para altura exacta */}
       <div 
         className="relative flex items-center justify-center"
-        style={{ height: 'calc(100vh - 80px)' }}
+        style={{  
+          height: 'calc(100vh - clamp(100px, 14vh, 140px))',
+          minHeight: '500px',
+          maxHeight: '800px' }}
       >
         
         {/* Enhanced Project Counter */}
         <motion.div 
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          className="absolute top-8 right-8 z-20 bg-white/10 backdrop-blur-md rounded-full px-4 py-2 border border-white/20"
+          className="absolute top-4 sm:top-8 right-4 sm:right-8 z-20 bg-white/10 backdrop-blur-md rounded-full px-3 sm:px-4 py-1 sm:py-2 border border-white/20"
         >
-          <span className={`text-sm font-medium ${current.textColor} opacity-80`}>
+          <span className={'text-xs sm:text-sm font-medium ${current.textColor} opacity-80'}>
             {String(currentProject + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
           </span>
         </motion.div>
@@ -202,9 +206,9 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                   whileHover={{ scale: 1.1, x: -5 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={prevProject}
-                  className="fixed left-4 md:left-8 top-1/2 transform -translate-y-1/2 z-40 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-300 shadow-lg"
+                  className="fixed left-2 sm:left-4 md:left-8 top-1/2 transform -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-300 shadow-lg"
                 >
-                  <ChevronLeft size={20} className={current.textColor} />
+                  <ChevronLeft size={20} className='sm:w-5 sm:h-5 md:w-6 md:h-6 ${current.textColor}' />
                 </motion.button>
               </Tooltip>
 
@@ -213,9 +217,9 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                   whileHover={{ scale: 1.1, x: 5 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={nextProject}
-                  className="fixed right-4 md:right-8 top-1/2 transform -translate-y-1/2 z-40 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-300 shadow-lg"
+                  className="fixed right-2 sm:right-4 md:right-8 top-1/2 transform -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-300 shadow-lg"
                 >
-                  <ChevronRight size={20} className={current.textColor} />
+                  <ChevronRight size={20} className='sm:w-5 sm:h-5 md:w-6 md:h-6 ${current.textColor}'/>
                 </motion.button>
               </Tooltip>
             </>
@@ -236,25 +240,25 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
               scale: { duration: 0.4 },
               rotateY: { duration: 0.6 }
             }}
-            className="flex flex-col lg:flex-row items-center justify-center max-w-7xl mx-auto px-8"
+            className="flex flex-col lg:flex-row items-center justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
           >
             {/* Enhanced Project Info */}
-            <div className="lg:w-1/2 space-y-8 mb-8 lg:mb-0 lg:pr-16">
+            <div className="lg:w-1/2 space-y-4 sm:space-y-6 md:space-y-8 mb-6 sm:mb-8 lg:mb-0 lg:pr-16 w-full">
               <motion.div 
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="space-y-4"
+                className="space-y-2 sm:space-y-3 md:space-y-4"
               >
                 <motion.span 
-                  className={`inline-block text-sm font-semibold ${current.textColor} opacity-70 uppercase tracking-wider bg-white/20 px-4 py-2 rounded-full backdrop-blur-sm`}
+                  className={`inline-block text-xs sm:text-sm font-semibold ${current.textColor} opacity-70 uppercase tracking-wider bg-white/20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full backdrop-blur-sm`}
                   whileHover={{ scale: 1.05 }}
                 >
                   {current.category}
                 </motion.span>
                 
                 <motion.h1 
-                  className={`text-5xl lg:text-7xl font-bold ${current.textColor} leading-tight`}
+                  className={`text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold ${current.textColor} leading-tight`}
                   initial={{ y: 30, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.4 }}
@@ -263,7 +267,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                 </motion.h1>
                 
                 <motion.div 
-                  className={`text-3xl lg:text-4xl font-light ${current.textColor} mt-6`}
+                  className={`text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light ${current.textColor} mt-2 sm:mt-4 md:mt-6`}
                   initial={{ y: 30, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.5 }}
@@ -273,7 +277,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
               </motion.div>
 
               <motion.p 
-                className={`text-xl ${current.textColor} opacity-80 leading-relaxed max-w-lg`}
+                className={`text-sm xs:text-base sm:text-lg md:text-xl ${current.textColor} opacity-80 leading-relaxed max-w-lg`}
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.6 }}
@@ -282,7 +286,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
               </motion.p>
 
               <motion.p 
-                className={`text-base ${current.textColor} opacity-60 leading-relaxed max-w-lg`}
+                className={`text-sm xs:text-base sm:text-lg md:text-xl ${current.textColor} opacity-80 leading-relaxed max-w-lg`}
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7 }}
@@ -292,7 +296,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
 
               {/* Enhanced Action Buttons */}
               <motion.div 
-                className="flex flex-col sm:flex-row gap-4 mt-10"
+                className="flex flex-col xs:flex-row sm:flex-row gap-3 xs:gap-4 mt-6 xs:mt-8 sm:mt-10 w-full"
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.8 }}
@@ -308,10 +312,10 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                     onHoverStart={handleViewButtonHover}
                     onHoverEnd={handleViewButtonLeave}
                     disabled
-                    className={`px-8 py-4 bg-gradient-to-r ${current.accent} text-white rounded-xl font-semibold shadow-xl opacity-60 cursor-not-allowed transition-all duration-300 flex items-center space-x-3`}
+                    className={`px-5 xs:px-6 sm:px-8 py-3 xs:py-3.5 sm:py-4 bg-gradient-to-r ${current.accent} text-white rounded-lg xs:rounded-xl font-semibold shadow-xl opacity-60 cursor-not-allowed transition-all duration-300 flex items-center justify-center space-x-2 w-full xs:w-auto text-sm xs:text-base`}
                   >
                     <span>View Project</span>
-                    <ArrowRight size={18} />
+                    <ArrowRight size={14} className="sm:w-4 sm:h-4 md:w-[18px] md:h-[18px]" />
                   </motion.button>
                 </Tooltip>
                 
@@ -327,7 +331,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                       onHoverStart={handlePreviewButtonHover}
                       onHoverEnd={handlePreviewButtonLeave}
                       disabled
-                      className={`px-8 py-4 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl font-semibold opacity-60 cursor-not-allowed transition-all duration-300 ${current.textColor} shadow-lg`}
+                      className={`px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg sm:rounded-xl font-semibold opacity-60 cursor-not-allowed transition-all duration-300 ${current.textColor} shadow-lg w-full sm:w-auto text-sm sm:text-base`}
                     >
                       {current.buttonText}
                     </motion.button>
@@ -336,7 +340,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
             </div>
 
             {/* Enhanced Project Visual */}
-            <div className="lg:w-1/2 flex justify-center">
+            <div className="lg:w-1/2 flex justify-center w-full">
               <motion.div
                 initial={{ scale: 0.8, rotate: -10, opacity: 0 }}
                 animate={{ scale: 1, rotate: 0, opacity: 1 }}
@@ -344,7 +348,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                 className="relative"
               >
                 {/* Main Circle with Glassmorphism */}
-                <div className="relative w-80 h-80 lg:w-96 lg:h-96">
+                <div className="relative w-48 h-48 xs:w-60 xs:h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/30 via-white/10 to-white/5 backdrop-blur-xl border border-white/20 shadow-2xl" />
                   
                   {/* Project Icon - NUEVOS ICONOS PERSONALIZADOS */}
@@ -369,7 +373,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                         }}
                       >
                         {/* Móvil frame */}
-                        <div className="relative w-32 h-56 bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl shadow-2xl border-4 border-slate-700 transform-gpu"
+                        <div className="w-20 h-32 xs:w-28 xs:h-48 sm:w-32 sm:h-56 bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl border-2 sm:border-4 border-slate-700 transform-gpu"
                              style={{ transform: 'rotateX(10deg) rotateY(-5deg)' }}>
                           {/* Pantalla del móvil */}
                           <div className="absolute inset-2 bg-gradient-to-b from-white to-slate-50 rounded-2xl overflow-hidden">
@@ -512,16 +516,16 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                         }}
                       >
                         {/* Cuerpo principal de la calculadora */}
-                        <div className="relative w-28 h-36 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 rounded-2xl shadow-2xl transform-gpu" 
+                        <div className="relative w-16 h-20 xs:w-22 xs:h-28 sm:w-28 sm:h-36 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 rounded-xl sm:rounded-2xl shadow-2xl transform-gpu" 
                              style={{ transform: 'rotateX(15deg) rotateY(-10deg)' }}>
                           
                           {/* Pantalla LIMPIA */}
-                          <div className="absolute top-3 left-3 right-3 h-12 bg-gradient-to-b from-slate-900 to-black rounded-lg border-2 border-slate-600 overflow-hidden">
+                          <div className="absolute top-1.5 left-1.5 right-1.5 h-6 sm:top-2 sm:left-2 sm:right-2 sm:h-8 md:top-3 md:left-3 md:right-3 md:h-10 lg:h-12 bg-gradient-to-b from-slate-900 to-black rounded-lg border-2 border-slate-600 overflow-hidden">
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-700/20 to-transparent"></div>
                             <div className="relative p-2 h-full flex flex-col justify-end">
                               {/* Pantalla vacía con solo un cursor parpadeante */}
                               <motion.div 
-                                className="text-right text-slate-400 font-mono text-xs leading-none"
+                                className="text-right text-slate-400 font-mono text-[6px] sm:text-[8px] md:text-[10px] lg:text-xs leading-none"
                                 animate={{
                                   opacity: [0, 1, 0]
                                 }}
@@ -536,8 +540,7 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                           </div>
                           
                           {/* Botones de la calculadora */}
-                          <div className="absolute top-20 left-3 right-3 bottom-3 grid grid-cols-4 gap-1">
-                            {/* Primera fila */}
+                          <div className="absolute top-8 left-1.5 right-1.5 bottom-1.5 sm:top-10 sm:left-2 sm:right-2 sm:bottom-2 md:top-13 md:left-3 md:right-3 md:bottom-3 lg:top-20 lg:left-3 lg:right-3 lg:bottom-3 gap-0.5 sm:gap-1 grid grid-cols-4">
                             <motion.div className="bg-gradient-to-b from-orange-400 to-orange-600 rounded-md shadow-lg" whileHover={{ scale: 1.05 }} />
                             <motion.div className="bg-gradient-to-b from-orange-400 to-orange-600 rounded-md shadow-lg" whileHover={{ scale: 1.05 }} />
                             <motion.div className="bg-gradient-to-b from-orange-400 to-orange-600 rounded-md shadow-lg" whileHover={{ scale: 1.05 }} />
@@ -572,10 +575,10 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                         {['%', '€', '+', '='].map((symbol, i) => (
                           <motion.div
                             key={symbol}
-                            className="absolute text-stone-600/40 font-bold text-lg pointer-events-none"
+                            className="absolute text-stone-600/40 font-bold text-sm sm:text-base md:text-lg pointer-events-none"
                             animate={{
-                              y: [0, -20, -40],
-                              x: [0, Math.sin(i) * 10, 0],
+                              y: [0, -15, -30],
+                              x: [0, Math.sin(i) * 8, 0],
                               opacity: [0, 0.6, 0],
                               rotate: [0, 180, 360]
                             }}

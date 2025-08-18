@@ -54,7 +54,7 @@ const Header: React.FC<HeaderProps> = ({ currentPath, navigate, currentProject =
           : `bg-gradient-to-r ${current.bgNavbar} border-b border-white/30 shadow-sm`
         }
       `}
-      style={{ height: '80px' }}
+      style={{ height: '80px', minHeight: '80px' }}
     >
       <div className="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
         {/* Logo */}

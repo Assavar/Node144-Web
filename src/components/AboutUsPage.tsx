@@ -19,7 +19,8 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ navigate }) => {
       className="bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden"
       style={{ 
         height: '100vh',
-        paddingTop: '80px' // Compensación exacta del header
+        paddingTop: '100px',
+        paddingBottom: '20px'
       }}
     >
       {/* Background Elements */}
@@ -38,8 +39,9 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ navigate }) => {
 
       {/* Main Content - Centrado sin scroll */}
       <div 
-        className="relative flex items-center justify-center px-6"
-        style={{ height: 'calc(100vh - 80px)' }}
+        className="relative flex items-center justify-center px-4 sm:px-6"
+        style={{ height: 'calc(100vh - 120px)',
+                minHeight: '400px'  }}
       >
         <div className="max-w-4xl mx-auto text-center space-y-12">
           
@@ -59,7 +61,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ navigate }) => {
             </motion.span>
             
             {/* Main Title */}
-            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 leading-tight">
               Our Technological{' '}
               <span className="text-blue-600">Journey</span>
             </h1>
@@ -79,7 +81,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ navigate }) => {
           >
             {/* Stat 1 */}
             <div className="text-center space-y-2">
-              <div className="text-4xl md:text-5xl font-bold text-slate-900">5+ years</div>
+              <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">5+ years</div>
               <div className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
                 OF TECHNOLOGICAL DEMOCRATIZATION
               </div>
@@ -90,7 +92,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ navigate }) => {
 
             {/* Stat 2 */}
             <div className="text-center space-y-2">
-              <div className="text-4xl md:text-5xl font-bold text-slate-900">99% satisfaction</div>
+              <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">99% satisfaction</div>
               <div className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
                 OF OUR USERS
               </div>
@@ -107,7 +109,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ navigate }) => {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="space-y-6"
           >
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900">
+            <h2 className="text-xl xs:text-2xl sm:text-3xl font-bold text-slate-900">
               Ready to transform your finances?
             </h2>
             
