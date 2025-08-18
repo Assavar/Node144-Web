@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ... tu CSS existente ... */
+
+@layer components {
+  .glass-panel { @apply bg-white/10 backdrop-blur-md border border-white/10 shadow-xl; }
+  .btn-glass { @apply px-4 py-2 rounded-xl bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15 transition; }
+  .btn-cta { @apply px-4 py-2 rounded-xl bg-white text-stone-900 font-semibold hover:opacity-90 transition; }
+  .btn-ghost { @apply px-4 py-2 rounded-xl bg-white/5 text-white ring-1 ring-white/15; }
+
+  /* Botón de navegación común */
+  .nav-arrow { @apply inline-flex items-center justify-center h-10 w-10 rounded-xl bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15 transition; }
+
+  /* Absolutas centradas verticalmente y con z-index alto */
+  .nav-arrow-abs { @apply nav-arrow absolute top-1/2 -translate-y-1/2 z-20; }
+}
+
+/* Partículas (si no lo tienes ya) */
+.particles{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(1200px 500px at 10% 10%, rgba(255,255,255,.07), transparent 60%),
+             radial-gradient(1000px 400px at 90% 20%, rgba(255,255,255,.06), transparent 60%),
+             radial-gradient(800px 300px at 50% 80%, rgba(255,255,255,.05), transparent 60%);
+  animation:floaty 12s ease-in-out infinite alternate;
+  filter:saturate(120%);
+}
+@keyframes floaty{ 0%{transform:translateY(0)} 100%{transform:translateY(-12px)} }
