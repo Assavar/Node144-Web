@@ -1,3 +1,35 @@
+# NODE144
+
+Esta web presenta dos conceptos fintech mediante un carrusel y una página institucional. En la revisión `b7a4732` hay una interfaz pública en React. Las maquetas de Wealth Management y Tax Oracle carecen de operaciones financieras o fiscales. El rumbo del proyecto está en revisión.
+
+[Web indicada por el responsable](https://node144-web.vercel.app) · [Auditoría y límites de verificación](docs/STATUS.md) · [Guía para asistentes](AGENTS.md)
+
+## Cómo orientarse
+
+| Pregunta | Documento |
+| --- | --- |
+| ¿Qué se muestra y qué funciona? | [Productos](docs/PROJECTS.md) |
+| ¿Cómo circulan los datos y cómo se compila? | [Arquitectura](docs/ARCHITECTURE.md) |
+| ¿Cómo se construye la interfaz? | [Diseño](docs/DESIGN-SYSTEM.md) |
+| ¿Qué cambió en 2025? | [Historial](docs/HISTORY.md) |
+| ¿Qué está decidido? | [Decisiones](docs/DECISIONS.md) |
+| ¿Qué se quería conseguir? | [Visión histórica](docs/VISION.md) |
+| ¿Qué falta definir? | [Objetivos](docs/OBJECTIVES.md) |
+| ¿En qué orden podría abordarse? | [Hoja de ruta propuesta](docs/ROADMAP.md) |
+
+## Ejecución local
+
+Usar npm y una versión de Node compatible con Vite 7 (`^20.19.0 || >=22.12.0`). En una copia limpia, ejecutar `npm ci` y después `npm run dev`. Abrir la URL que indique Vite. Probar las flechas, About Us y Dive in.
+
+Ejecutar por separado `npm run lint` y `npm run build`. El primero tiene dos errores conocidos. Tras compilar, `npm run preview` sirve localmente el contenido de `dist/`. No se requieren claves para las vistas actuales.
+
+## Referencia heredada
+
+Se conserva la guía original de la plantilla. Aquí se usa el plugin React con Babel. SWC y las reglas adicionales de abajo son alternativas de la plantilla.
+
+<details>
+<summary>Guía original de React, TypeScript y Vite</summary>
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -67,3 +99,5 @@ export default tseslint.config([
   },
 ])
 ```
+
+</details>
