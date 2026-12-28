@@ -14,3 +14,9 @@ Fuente en b7a4732, `src/components/HomePage.tsx`, array projects y renderizado d
 El carrusel, el contador y la página institucional pertenecen al sitio común. Los botones de ficha tienen mensajes «Coming Soon» condicionados al hover y carecen de destino operativo. El ejemplo de apertura de Tax Oracle está comentado.
 
 **Planificación.** Las capacidades anunciadas son intenciones históricas. Las etiquetas no acreditan desarrollo externo, publicación, usuarios ni compromisos vigentes. Queda por averiguar si existen otros repositorios, prototipos o documentos y decidir por separado la continuidad de cada concepto.
+
+## Astral · migración posterior a la fase 0
+
+[Aplicación y guía de desarrollo](../apps/astral/README.md) · [Procedencia y despliegue](../apps/astral/MIGRATION.md)
+
+El carrusel incorpora Astral en tercera posición. Su acción abre la aplicación. Wealth Management y Tax Oracle conservan sus acciones desactivadas. El código de Astral vive fuera de la SPA del portafolio y se puede publicar por separado. El inventario histórico anterior mantiene su corte original.

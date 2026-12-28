@@ -103,7 +103,7 @@ handler = partial(Static, directory=getenv("ASTRAL_PUBLIC_DIR", "public"))
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=which("chromium"))
-    for size in [(1440, 900), (390, 844)]:
+    for size in [(1440, 900), (390, 844), (320, 568)]:
         exercise(browser, f"http://127.0.0.1:{server.server_port}/", *size)
     browser.close()
     server.shutdown()

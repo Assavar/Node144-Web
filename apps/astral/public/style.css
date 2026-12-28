@@ -173,3 +173,8 @@
  .reading-options .replay-intro{margin:0 0 0 16px}
 }
 @media print{.reading-bar .back-choices,.method-hint,.replay-intro{display:none!important}}
+
+/* Keep long bilingual tool names inside narrow phone screens. */
+@media screen and (max-width: 360px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}

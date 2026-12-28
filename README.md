@@ -1,5 +1,7 @@
 # NODE144
 
+[Astral · aplicación independiente](apps/astral/README.md) · [Migración de la v11](apps/astral/MIGRATION.md)
+
 Esta web presenta dos conceptos fintech mediante un carrusel y una página institucional. En la revisión `b7a4732` hay una interfaz pública en React. Las maquetas de Wealth Management y Tax Oracle carecen de operaciones financieras o fiscales. El rumbo del proyecto está en revisión.
 
 [Web indicada por el responsable](https://node144-web.vercel.app) · [Auditoría y límites de verificación](docs/STATUS.md) · [Guía para asistentes](AGENTS.md)
