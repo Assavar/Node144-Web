@@ -5,9 +5,7 @@ import Header from './components/Header';
 import HomePage from './components/HomePage';
 import AboutUsPage from './components/AboutUsPage';
 
-interface AppContentProps extends RouterChildProps {}
-
-const AppContent: React.FC<AppContentProps> = ({ currentPath, navigate }) => {
+const AppContent: React.FC<RouterChildProps> = ({ currentPath, navigate }) => {
   const [currentProject, setCurrentProject] = useState<number>(0);
 
   console.log('Current path:', currentPath);

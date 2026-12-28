@@ -26,6 +26,12 @@ const projects: Project[] = [
     textColor: 'text-stone-700',
     bgNavbar: 'from-stone-50/90 to-neutral-50/90',
     logoRing: 'ring-stone-200/50'
+  },
+  {
+    id: 3,
+    textColor: 'text-indigo-950',
+    bgNavbar: 'from-indigo-50/90 to-violet-50/90',
+    logoRing: 'ring-indigo-200/50'
   }
 ];
 

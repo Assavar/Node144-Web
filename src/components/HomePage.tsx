@@ -14,8 +14,9 @@ interface Project {
   gradient: string;
   accent: string;
   textColor: string;
-  icon: string;
-  buttonText: string;
+  icon?: string;
+  href?: string;
+  buttonText?: string;
 }
 
 interface HomePageProps {
@@ -51,10 +52,22 @@ const projects: Project[] = [
     textColor: 'text-stone-700',
     icon: '📊',
     buttonText: 'Preview →'
+  },
+  {
+    id: 3,
+    name: 'Astral',
+    description: 'Explore the sky at the moment you were born.',
+    details: 'Compare four house systems, explore five horoscope traditions, and discover compatibility and numerology in English or Spanish.',
+    price: 'Free birth chart',
+    category: 'Astrology',
+    gradient: 'from-indigo-100 via-violet-50 to-sky-100',
+    accent: 'from-indigo-700 to-violet-700',
+    textColor: 'text-indigo-950',
+    href: import.meta.env.VITE_ASTRAL_PREVIEW === '1' ? '/astral/' : 'https://astral.node144.com/'
   }
 ];
 
-const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigate }) => {
+const HomePage: React.FC<HomePageProps> = ({ onProjectChange }) => {
   const [currentProject, setCurrentProject] = useState<number>(0);
   const [direction, setDirection] = useState<number>(0);
   const [hoveredButton, setHoveredButton] = useState<HoveredButton>(null);
@@ -301,41 +314,52 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.8 }}
               >
-                <Tooltip 
-                  content="Coming Soon" 
-                  show={hoveredButton === 'view'}
-                  delay={0.5}
-                >
-                  <motion.button
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    onHoverStart={handleViewButtonHover}
-                    onHoverEnd={handleViewButtonLeave}
-                    disabled
-                    className={`px-5 xs:px-6 sm:px-8 py-3 xs:py-3.5 sm:py-4 bg-gradient-to-r ${current.accent} text-white rounded-lg xs:rounded-xl font-semibold shadow-xl opacity-60 cursor-not-allowed transition-all duration-300 flex items-center justify-center space-x-2 w-full xs:w-auto text-sm xs:text-base`}
+                {current.href ? (
+                  <a
+                    className={`inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r ${current.accent} px-8 py-4 font-semibold text-white shadow-xl`}
+                    href={current.href}
                   >
-                    <span>View Project</span>
-                    <ArrowRight size={14} className="sm:w-4 sm:h-4 md:w-[18px] md:h-[18px]" />
-                  </motion.button>
-                </Tooltip>
-                
-                {/* Second Button */}
-                <Tooltip 
-                    content="Coming Soon" 
-                    show={hoveredButton === 'preview'}
-                    delay={0.5}
-                  >
-                    <motion.button
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      onHoverStart={handlePreviewButtonHover}
-                      onHoverEnd={handlePreviewButtonLeave}
-                      disabled
-                      className={`px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg sm:rounded-xl font-semibold opacity-60 cursor-not-allowed transition-all duration-300 ${current.textColor} shadow-lg w-full sm:w-auto text-sm sm:text-base`}
+                    Explore Astral <ArrowRight size={18} />
+                  </a>
+                ) : (
+                  <>
+                    <Tooltip
+                      content="Coming Soon"
+                      show={hoveredButton === 'view'}
+                      delay={0.5}
                     >
-                      {current.buttonText}
-                    </motion.button>
-                  </Tooltip>
+                      <motion.button
+                        whileHover={{ scale: 1.05, y: -2 }}
+                        whileTap={{ scale: 0.95 }}
+                        onHoverStart={handleViewButtonHover}
+                        onHoverEnd={handleViewButtonLeave}
+                        disabled
+                        className={`px-5 xs:px-6 sm:px-8 py-3 xs:py-3.5 sm:py-4 bg-gradient-to-r ${current.accent} text-white rounded-lg xs:rounded-xl font-semibold shadow-xl opacity-60 cursor-not-allowed transition-all duration-300 flex items-center justify-center space-x-2 w-full xs:w-auto text-sm xs:text-base`}
+                      >
+                        <span>View Project</span>
+                        <ArrowRight size={14} className="sm:w-4 sm:h-4 md:w-[18px] md:h-[18px]" />
+                      </motion.button>
+                    </Tooltip>
+
+                    {/* Second Button */}
+                    <Tooltip
+                        content="Coming Soon"
+                        show={hoveredButton === 'preview'}
+                        delay={0.5}
+                      >
+                        <motion.button
+                          whileHover={{ scale: 1.05, y: -2 }}
+                          whileTap={{ scale: 0.95 }}
+                          onHoverStart={handlePreviewButtonHover}
+                          onHoverEnd={handlePreviewButtonLeave}
+                          disabled
+                          className={`px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg sm:rounded-xl font-semibold opacity-60 cursor-not-allowed transition-all duration-300 ${current.textColor} shadow-lg w-full sm:w-auto text-sm sm:text-base`}
+                        >
+                          {current.buttonText}
+                        </motion.button>
+                      </Tooltip>
+                  </>
+                )}
               </motion.div>
             </div>
 
@@ -353,7 +377,18 @@ const HomePage: React.FC<HomePageProps> = ({ onProjectChange, navigate: _navigat
                   
                   {/* Project Icon - NUEVOS ICONOS PERSONALIZADOS */}
                   <div className="relative w-full h-full flex items-center justify-center">
-                    {current.name === 'Wealth Management' ? (
+                    {current.id === 3 ? (
+                      <svg viewBox="0 0 300 300" className="w-full" aria-hidden="true">
+                        <circle cx="150" cy="150" r="146" fill="#090d1d" />
+                        {[46, 72, 98, 124].map((r, i) => (
+                          <g key={r} transform={`rotate(${i * 137 + 20} 150 150)`}>
+                            <circle cx="150" cy="150" r={r} fill="none" stroke="#958bb7" strokeOpacity=".6" />
+                            <circle cx={150 + r} cy="150" r={i + 5} fill={['#ffd49e', '#97f5f6', '#e7d8f3', '#ffad89'][i]} />
+                          </g>
+                        ))}
+                        <path d="M150 116 159 141 184 150 159 159 150 184 141 159 116 150 141 141Z" fill="#ffda91" />
+                      </svg>
+                    ) : current.name === 'Wealth Management' ? (
                       // MOCKUP DE MÓVIL CON APP DE GASTOS - MÁS MOVIMIENTO
                       <motion.div 
                         className="relative perspective-1000"
